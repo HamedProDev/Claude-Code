@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claude Copy Chatbot</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <div class="brand">Claude Copy</div>
+        <button id="newChatBtn" class="new-chat-btn" type="button">+ New chat</button>
+      </div>
+      <div class="chat-history">
+        <p class="history-title">Recent</p>
+        <ul id="historyList">
+          <li class="history-item active">Current conversation</li>
+        </ul>
+      </div>
+      <div class="sidebar-footer">
+        <span>Free API mode</span>
+      </div>
+    </aside>
+    <main class="chat-area">
+      <header class="chat-header">
+        <h1>How can I help today?</h1>
+        <p>Claude-style demo interface (HTML/CSS/JS)</p>
+      </header>
+      <section id="messages" class="messages" aria-live="polite"></section>
+      <footer class="composer-wrap">
+        <form id="chatForm" class="composer-form">
+          <textarea id="messageInput" rows="1" placeholder="Message Claude Copy..." required></textarea>
+          <button id="sendBtn" type="submit" aria-label="Send message">Send</button>
+        </form>
+        <small class="hint">Using a free public API endpoint for responses.</small>
+      </footer>
+    </main>
+  </div>
+  <script src="./script.js"></script>
+</body>
+</html>

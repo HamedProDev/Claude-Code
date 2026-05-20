@@ -1,0 +1,239 @@
+:root {
+  --bg: #f5f3ee;
+  --surface: #ffffff;
+  --surface-2: #f9f7f2;
+  --sidebar: #eeebe4;
+  --text: #1f1f1f;
+  --muted: #5f5f5f;
+  --border: #d8d2c7;
+  --user-bubble: #1f1f1f;
+  --user-text: #ffffff;
+  --assistant-bubble: #ffffff;
+  --accent: #b48a48;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  min-height: 100vh;
+}
+
+.sidebar {
+  background: var(--sidebar);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1rem;
+}
+
+.brand {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.new-chat-btn {
+  width: 100%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.new-chat-btn:hover {
+  border-color: #b8b1a3;
+}
+
+.chat-history {
+  margin-top: 1rem;
+}
+
+.history-title {
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.72rem;
+  margin: 0 0 0.5rem;
+}
+
+#historyList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.history-item {
+  font-size: 0.9rem;
+  padding: 0.5rem 0.65rem;
+  border-radius: 8px;
+  color: #3a3a3a;
+}
+
+.history-item.active {
+  background: rgba(255, 255, 255, 0.65);
+  font-weight: 600;
+}
+
+.sidebar-footer {
+  margin-top: 1rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.chat-area {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.chat-header {
+  text-align: center;
+  padding: 2rem 1rem 1rem;
+}
+
+.chat-header h1 {
+  margin: 0;
+  font-size: clamp(1.3rem, 3vw, 2rem);
+}
+
+.chat-header p {
+  margin: 0.5rem 0 0;
+  color: var(--muted);
+}
+
+.messages {
+  flex: 1;
+  max-width: 900px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 1rem 1rem 8.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.msg {
+  max-width: 80%;
+  border-radius: 14px;
+  padding: 0.8rem 0.95rem;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-break: break-word;
+  border: 1px solid var(--border);
+}
+
+.msg.user {
+  align-self: flex-end;
+  background: var(--user-bubble);
+  color: var(--user-text);
+  border-color: var(--user-bubble);
+}
+
+.msg.assistant {
+  align-self: flex-start;
+  background: var(--assistant-bubble);
+}
+
+.msg.pending::after {
+  content: " ...";
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+.composer-wrap {
+  position: fixed;
+  bottom: 0;
+  left: 280px;
+  right: 0;
+  background: linear-gradient(180deg, rgba(245, 243, 238, 0.8), rgba(245, 243, 238, 1) 40%);
+  border-top: 1px solid var(--border);
+  padding: 0.8rem 1rem 1rem;
+}
+
+.composer-form {
+  max-width: 900px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.7rem;
+  align-items: end;
+}
+
+#messageInput {
+  resize: none;
+  width: 100%;
+  max-height: 180px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.8rem 0.9rem;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.96rem;
+  line-height: 1.45;
+}
+
+#messageInput:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(180, 138, 72, 0.2);
+}
+
+#sendBtn {
+  border: none;
+  background: #232323;
+  color: #fff;
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+#sendBtn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.hint {
+  display: block;
+  max-width: 900px;
+  margin: 0.55rem auto 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+@media (max-width: 960px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    display: none;
+  }
+
+  .composer-wrap {
+    left: 0;
+  }
+
+  .messages {
+    padding-bottom: 9rem;
+  }
+}
