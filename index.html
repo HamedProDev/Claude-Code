@@ -7,37 +7,47 @@
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <div class="app-shell">
-    <aside class="sidebar">
-      <div class="sidebar-top">
-        <div class="brand">Claude Copy</div>
-        <button id="newChatBtn" class="new-chat-btn" type="button">+ New chat</button>
+<div class="app-container" id="appRoot">
+  <aside class="sidebar">
+    <div class="brand-area">
+      <div class="logo">
+        <span>✧</span> Claude Copy
       </div>
-      <div class="chat-history">
-        <p class="history-title">Recent</p>
-        <ul id="historyList">
-          <li class="history-item active">Current conversation</li>
-        </ul>
+      <button id="newChatSidebar" class="new-chat-btn">+ New chat</button>
+    </div>
+    <div class="history-section">
+      <div class="history-title">Recent conversations</div>
+      <ul id="historyList"></ul>
+    </div>
+    <div class="sidebar-footer">
+      <div id="userIconDisplay" class="user-icon">👤</div>
+      <div class="user-details">
+        <strong id="sidebarUserName">Guest</strong>
+        <small id="sidebarUserEmail">Not signed in</small>
       </div>
-      <div class="sidebar-footer">
-        <span>Free API mode</span>
-      </div>
-    </aside>
-    <main class="chat-area">
-      <header class="chat-header">
+      <button id="globalLogoutBtn" class="logout-btn">Leave</button>
+    </div>
+  </aside>
+
+  <main class="chat-main">
+    <header class="chat-header">
+      <div>
         <h1>How can I help today?</h1>
-        <p>Claude-style demo interface (HTML/CSS/JS)</p>
-      </header>
-      <section id="messages" class="messages" aria-live="polite"></section>
-      <footer class="composer-wrap">
-        <form id="chatForm" class="composer-form">
-          <textarea id="messageInput" rows="1" placeholder="Message Claude Copy..." required></textarea>
-          <button id="sendBtn" type="submit" aria-label="Send message">Send</button>
-        </form>
-        <small class="hint">Using a free public API endpoint for responses.</small>
-      </footer>
-    </main>
-  </div>
-  <script src="./script.js"></script>
+        <p>Claude-style conversation · AI responses</p>
+      </div>
+    </header>
+    <div id="messagesContainer" class="messages-area"></div>
+    <div class="composer">
+      <div class="input-container">
+        <textarea id="messageInput" rows="1" placeholder="Message Claude Copy..." autocomplete="off"></textarea>
+        <div class="input-actions">
+          <span id="apiStatusBadge" class="api-badge">🔑 Set API key</span>
+          <button id="sendMessageBtn" class="send-btn">Send</button>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="script.js"></script>
 </body>
 </html>
